@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The connected graph on two vertices is included, and the empty and one-vertex graphs are excluded.",
+      "clause": "vertices",
+      "conclusion": "The domain includes precisely the finite orders asked for in each statement.",
+      "definitions": "The labeled set Fin n represents every vertex set with cardinality n.",
+      "dependencies": "Fin n supplies the labels and its finite enumeration without restricting graph isomorphism classes.",
+      "hypotheses": "The natural size bound of two is explicit in each target.",
+      "nonvacuity": "The graph consisting of a single edge has two vertices and is an allowed input.",
+      "quantifiers": "Every graph is considered on a finite vertex set with at least two vertices.",
+      "scope_and_credit": "The order restriction is taken from the opening line of Weiss's fixed revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A disconnected graph has no cover walk from an arbitrary single start and is excluded.",
+      "clause": "graph",
+      "conclusion": "The graph input is exactly a connected, undirected graph without loops or multiple edges.",
+      "definitions": "SimpleGraph adjacency is symmetric and irreflexive, and Connected requires a joining walk.",
+      "dependencies": "The required adjacency and connectedness notions come from Mathlib's SimpleGraph.",
+      "hypotheses": "Connectedness is a premise in the uniform target and an explicit component of each collision.",
+      "nonvacuity": "A cycle of order four and a complete graph of order four both satisfy the common graph premises.",
+      "quantifiers": "The graph inputs are universally or existentially quantified over simple graphs at each order.",
+      "scope_and_credit": "This matches the source's finite connected simple graphs in the opening paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no step weight for arrival at the endpoint. An empty product gives one if such a path were admissible.",
+      "clause": "walk",
+      "conclusion": "The product gives the probability of the finite cylinder under independent uniform transitions at each step.",
+      "definitions": "Each factor is the inverse neighbor count at the vertex occupied just before the corresponding step.",
+      "dependencies": "Finite products and the nonnegative extended real infinite sum assemble the cylinder weights.",
+      "hypotheses": "An admissible path begins at the specified vertex and each consecutive pair is adjacent.",
+      "nonvacuity": "From a vertex of a connected two-vertex graph the sole one-step path to the other vertex has weight one.",
+      "quantifiers": "For each start and target, the sum ranges over every nonnegative length and every admissible finite path of that length.",
+      "scope_and_credit": "This is the uniform-neighbor walk in the post and the definition of cover tour credited to Lovász and Winkler.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive length, x equal to y contradicts the exclusion at time zero. At length zero cover is impossible at the stated orders.",
+      "clause": "last",
+      "conclusion": "The last vertex is first visited at the endpoint and time zero is counted among visits.",
+      "definitions": "Fin.last k is the endpoint position, and Fin.castSucc ranges over the k earlier positions.",
+      "dependencies": "The finite indexing and subtype of valid tours refer to actual paths with specified start and end.",
+      "hypotheses": "The endpoint is y, prior positions exclude y, and the path starts at x.",
+      "nonvacuity": "On the two-vertex graph the sole valid first step indeed discovers the other vertex last.",
+      "quantifiers": "For each candidate last vertex, no earlier path position is allowed to contain it.",
+      "scope_and_credit": "This is exactly the last new vertex in Weiss's definition and in the cited cover-tour literature.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A walk that revisits an earlier vertex before covering the graph is allowed. At least two vertices exclude zero-length cover.",
+      "clause": "cover",
+      "conclusion": "The sum uses disjoint events indexed by the unique stopped prefix, without counting later continuations.",
+      "definitions": "The finite path has covered the graph at its last step because it contains y and all other vertices.",
+      "dependencies": "Countably many finite stopped paths are permitted. ENNReal supports countable addition of nonnegative cylinder weights.",
+      "hypotheses": "The earlier positions must both cover the other vertices and exclude the endpoint label y.",
+      "nonvacuity": "The walk along two edges of a three-vertex path from one end covers the graph at the other end.",
+      "quantifiers": "Every vertex distinct from y must occur at some earlier path position.",
+      "scope_and_credit": "This captures stopping upon first full coverage, as in the original post and cited definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A different labeling of the same graph fails the nonisomorphism condition.",
+      "clause": "distinct",
+      "conclusion": "The pair must represent genuinely different graph isomorphism classes.",
+      "definitions": "An isomorphism is any bijection preserving and reflecting adjacency between every pair of vertices.",
+      "dependencies": "A finite equivalence is used for all possible vertex permutations, independently of their matrix alignment.",
+      "hypotheses": "The graphs have the same order and adjacency in both directions is tested.",
+      "nonvacuity": "The cycle and complete graph on four vertices pass nonisomorphism because their degrees differ.",
+      "quantifiers": "Nonisomorphism excludes every bijection between the two finite vertex label sets.",
+      "scope_and_credit": "This matches the phrase nonisomorphic graphs in the original question and its finite comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal entries are compared too, although they are zero for connected graphs with at least two vertices.",
+      "clause": "matrix",
+      "conclusion": "The equality compares full matrices up to simultaneous relabeling and retains row and column alignment.",
+      "definitions": "Both indices of the second graph are permuted by the same vertex map.",
+      "dependencies": "The entry definition uses the exact nonnegative stopped paths. No rounding or matrix hash appears in the target.",
+      "hypotheses": "The graph isomorphism test and the finishing-matrix relabeling test use different binders.",
+      "nonvacuity": "In the four-cycle and four-vertex complete graph the identity witnesses equality of the uniform matrices.",
+      "quantifiers": "There is one bijection for the matching of all entries, universally tested on both indices.",
+      "scope_and_credit": "Author comment 1357224 confirms that a relabeling is allowed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order three, the two graph types coincide and would already fail nonisomorphism.",
+      "clause": "exception",
+      "conclusion": "An admissible collision would be distinct from the uniform matrix pair in either order.",
+      "definitions": "The two alternatives identify a cycle with a complete graph on the same vertex set size.",
+      "dependencies": "The exclusion uses the same graph predicates as in the Lovász and Winkler characterization.",
+      "hypotheses": "The restriction excludes the known pair only after the connectivity, nonisomorphism and matrix conditions.",
+      "nonvacuity": "At order four the two nonisomorphic uniform graphs witness the reason this exception is necessary.",
+      "quantifiers": "Both ways of assigning the cycle and the complete graph to the pair are excluded.",
+      "scope_and_credit": "This is Weiss's phrase any other pair after the cycle versus complete graph comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order nine is included and ten is outside the target. The small graphs where cycle and complete coincide are harmless.",
+      "clause": "small",
+      "conclusion": "The statement eliminates every nonexceptional collision through order nine.",
+      "definitions": "The bounded theorem negates weissCollision using the same exact conditions as the unbounded question.",
+      "dependencies": "The finite source check and later reported computations are evidence. The Lean proposition asks for a certificate at the full frozen bound.",
+      "hypotheses": "Both graph domains are the connected simple graphs at that order, and same-size comparison is built into their types.",
+      "nonvacuity": "An independent exhaustive rational walk calculation reproduces the claim through seven, including all 853 connected classes of order seven.",
+      "quantifiers": "All pairs of graphs are tested at every integer order from two through nine inclusive.",
+      "scope_and_credit": "The original range is Weiss's last paragraph. McKay's reported extra checks are later evidence and do not change this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c8185c7ccfea598f95cbc6d88d82d52c4538b1788aba98fb5137032bfc0a905",
+  "repository": "lean4human/L4H-20261225-212907-DA37-WeissSmallFinishingMatrices",
+  "reviewer_operation": "site-review-i3CHpLutLZoJC9cYnLlq3FA6Gw5brpfhlEPnOAf3ZGg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final paragraph reports a finite search through order nine with the stated unique exception. The target checks the exact range and the same full collision relation, including the relabeling clarification. I independently solved rational hitting equations on every connected graph up to isomorphism from order two through seven. The only collision at each order from four through seven was the complete graph and the cycle. This reproduces a subset of the reported comparison. Orders eight and nine were not independently exhausted in this review. A kernel-verifiable finite classification would certify the complete range of the source's reported search independently of any unbounded claim.",
+  "source_digest": "3803c60a2a76bc63fedc07ef1925a756d7717bd3f18e2d8980a1d4810a481b08",
+  "target_id": "proposition"
+}
