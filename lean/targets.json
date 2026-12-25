@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261225-212907-DA37-WeissSmallFinishingMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "55ebced8f8378f0b5533d75d13d266ce30199095c00176ffa0086eafc7187c07",
+      "source": {
+        "revision": "e33a25b5f75e8e66b525d9cbfae00b11aca114db",
+        "path": "README.md",
+        "sha256": "3803c60a2a76bc63fedc07ef1925a756d7717bd3f18e2d8980a1d4810a481b08",
+        "authors": [
+          "Philip Weiss"
+        ],
+        "locator": "Philip Weiss, MathOverflow 519774, first revision, December 17, 2026, paragraphs one through five and the paragraph after the horizontal rule, reported comparison through nine vertices.",
+        "prior_credit": "Philip Weiss reported the exhaustive comparison through nine vertices. Brendan McKay later reported checks at additional orders in a comment. The assertion here keeps Weiss’s original range."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite connected simple undirected graph on $n\\ge 2$ vertices. Start a walk at $x$. At each step choose a neighbor of the current vertex uniformly at random. Stop as soon as every vertex has been visited. Write $p^G_{xy}$ for the probability that $y$ is the last vertex visited for the first time, and let $P_G=(p^G_{xy})$.\n\nFor a second such graph $H$ of the same order, say the matrices agree if there is a single bijection $\\sigma:V(G)\\to V(H)$ with $p^G_{xy}=p^H_{\\sigma(x)\\sigma(y)}$ for all $x,y$.\n\nFor every $2\\le n\\le9$, if two such nonisomorphic graphs $G,H$ have agreeing matrices, then one is the cycle $C_n$ and the other is the complete graph $K_n$.",
+          "title": "Last visits on graphs with at most nine vertices",
+          "value": "This finite assertion sets a lower limit on the order of any further example and gives an independent target for checking the reported computation."
+        },
+        "zh": {
+          "statement": "设 $G$ 是有 $n\\ge 2$ 个顶点的有限连通无向简单图。从顶点 $x$ 出发，每步在当前顶点的邻点中等概率选取下一个顶点，直到所有顶点都已访问。用 $p^G_{xy}$ 表示最后才被访问到的新顶点是 $y$ 的概率，令 $P_G=(p^G_{xy})$。\n\n对同样有 $n$ 个顶点的另一张有限连通无向简单图 $H$，若存在同一个双射 $\\sigma:V(G)\\to V(H)$，使所有 $x,y$ 都满足 $p^G_{xy}=p^H_{\\sigma(x)\\sigma(y)}$，就称两个矩阵相同。\n\n对每个 $2\\le n\\le9$，若两张这样的图 $G,H$ 不同构而矩阵相同，则其中一张是圈图 $C_n$，另一张是完全图 $K_n$。",
+          "title": "至多九个顶点的图的随机游走终点概率",
+          "value": "这一有限断言限制了新例子可能具有的最小顶点数，也便于独立核查原帖报告的计算。"
+        }
+      }
+    }
+  }
 }
