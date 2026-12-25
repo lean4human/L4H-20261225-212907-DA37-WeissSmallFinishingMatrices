@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "55ebced8f8378f0b5533d75d13d266ce30199095c00176ffa0086eafc7187c07",
-      "source": {
-        "revision": "e33a25b5f75e8e66b525d9cbfae00b11aca114db",
-        "path": "README.md",
-        "sha256": "3803c60a2a76bc63fedc07ef1925a756d7717bd3f18e2d8980a1d4810a481b08",
-        "authors": [
-          "Philip Weiss"
-        ],
-        "locator": "Philip Weiss, MathOverflow 519774, first revision, December 17, 2026, paragraphs one through five and the paragraph after the horizontal rule, reported comparison through nine vertices.",
-        "prior_credit": "Philip Weiss reported the exhaustive comparison through nine vertices. Brendan McKay later reported checks at additional orders in a comment. The assertion here keeps Weiss’s original range."
-      },
       "reading": {
         "en": {
           "statement": "Let $G$ be a finite connected simple undirected graph on $n\\ge 2$ vertices. Start a walk at $x$. At each step choose a neighbor of the current vertex uniformly at random. Stop as soon as every vertex has been visited. Write $p^G_{xy}$ for the probability that $y$ is the last vertex visited for the first time, and let $P_G=(p^G_{xy})$.\n\nFor a second such graph $H$ of the same order, say the matrices agree if there is a single bijection $\\sigma:V(G)\\to V(H)$ with $p^G_{xy}=p^H_{\\sigma(x)\\sigma(y)}$ for all $x,y$.\n\nFor every $2\\le n\\le9$, if two such nonisomorphic graphs $G,H$ have agreeing matrices, then one is the cycle $C_n$ and the other is the complete graph $K_n$.",
@@ -35,7 +23,43 @@
           "title": "至多九个顶点的图的随机游走终点概率",
           "value": "这一有限断言限制了新例子可能具有的最小顶点数，也便于独立核查原帖报告的计算。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both two and nine are included. The order ten extension reported in a comment is outside this statement. Isomorphic graphs are excluded.",
+        "correspondence": {
+          "conclusion": "No such additional pair exists at any of the specified orders.",
+          "correspondence": "The weight of a tour is the product of reciprocal neighbor counts at each departure. Summing over the subtype of valid tours and over all lengths counts each possible stopped walk once. Nonnegative extended real sums avoid a default value for divergent real series. The diagonal event is empty for at least two vertices. The adjacency test quantifies over all bijections separately from the permutation witnessing equal matrices. A single permutation acts on both matrix indices.",
+          "definitions": "All vertices have labels from a finite type of size n. Graphs are simple, undirected and connected. A tour is a path starting at x and ending upon its first visit to y, with every other vertex already seen. A connected graph of degree two everywhere with at least three vertices is a cycle.",
+          "hypotheses": "Two connected simple graphs of the same order, a common permutation of both axes and no adjacency isomorphism. The familiar pair is excluded.",
+          "reviewer": "site-review-i3CHpLutLZoJC9cYnLlq3FA6Gw5brpfhlEPnOAf3ZGg",
+          "scope": "Both two and nine are included. The order ten extension reported in a comment is outside this statement. Isomorphic graphs are excluded.",
+          "source_statement": "Let $G$ be a finite connected simple undirected graph on $n\\ge 2$ vertices. Start a walk at $x$. At each step choose a neighbor of the current vertex uniformly at random. Stop as soon as every vertex has been visited. Write $p^G_{xy}$ for the probability that $y$ is the last vertex visited for the first time, and let $P_G=(p^G_{xy})$.\n\nFor a second such graph $H$ of the same order, say the matrices agree if there is a single bijection $\\sigma:V(G)\\to V(H)$ with $p^G_{xy}=p^H_{\\sigma(x)\\sigma(y)}$ for all $x,y$.\n\nFor every $2\\le n\\le9$, if two such nonisomorphic graphs $G,H$ have agreeing matrices, then one is the cycle $C_n$ and the other is the complete graph $K_n$."
+        },
+        "dependencies": "Simple graph connectivity, cardinality of neighbor sets, finite products, nonnegative extended real sums and vertex bijections.",
+        "domains": "All vertices have labels from a finite type of size n. Graphs are simple, undirected and connected. A tour is a path starting at x and ending upon its first visit to y, with every other vertex already seen. A connected graph of degree two everywhere with at least three vertices is a cycle.",
+        "evidence": {
+          "audit_sha256": "923791151ef04a5e9c0ce49921e9a3e7e557c27c818c54c4373114ae78a41dc1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c8185c7ccfea598f95cbc6d88d82d52c4538b1788aba98fb5137032bfc0a905"
+        },
+        "nonvacuity": "The two-vertex complete graph has one possible first step. From order four onward the cycle and the complete graph are distinct and supply the known comparison.",
+        "preparer": "site-publication-e33a25b5f75e8e66b525d9cbfae00b11aca114db",
+        "reviewer": "site-review-i3CHpLutLZoJC9cYnLlq3FA6Gw5brpfhlEPnOAf3ZGg",
+        "source_sha256": "3803c60a2a76bc63fedc07ef1925a756d7717bd3f18e2d8980a1d4810a481b08",
+        "target_digest": "55ebced8f8378f0b5533d75d13d266ce30199095c00176ffa0086eafc7187c07"
+      },
+      "source": {
+        "authors": [
+          "Philip Weiss"
+        ],
+        "locator": "Philip Weiss, MathOverflow 519774, first revision, December 17, 2026, paragraphs one through five and the paragraph after the horizontal rule, reported comparison through nine vertices.",
+        "path": "README.md",
+        "prior_credit": "Philip Weiss reported the exhaustive comparison through nine vertices. Brendan McKay later reported checks at additional orders in a comment. The assertion here keeps Weiss’s original range.",
+        "revision": "e33a25b5f75e8e66b525d9cbfae00b11aca114db",
+        "sha256": "3803c60a2a76bc63fedc07ef1925a756d7717bd3f18e2d8980a1d4810a481b08"
+      },
+      "state": "ready",
+      "target_digest": "55ebced8f8378f0b5533d75d13d266ce30199095c00176ffa0086eafc7187c07"
     }
   }
 }
